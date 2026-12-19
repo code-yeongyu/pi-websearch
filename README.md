@@ -131,13 +131,17 @@ Tool text and TUI output include the selected provider entry, routing strategy, 
 
 ## Commands
 
+Development checks use Bun 1.5.0 and the pinned TypeScript 7.1.2 compiler. The extension itself runs on Node.js 22.19.0 or later.
+
 ```bash
-bun install
+bun install --frozen-lockfile
 bun run test
 bun run typecheck
 bun run check
 pi -e ./src/index.ts
 ```
+
+`bun run check` runs `tsc --noEmit`, type-aware `bun lint`, `bun fmt --check` and the lint migration fixtures. Use `bun run lint:fix` for automatic fixes. The `.oxlintrc.json` and `.oxfmtrc.json` files configure Bun directly; no standalone linter or formatter is required.
 
 npm remains a supported consumer install (`npm install` / `npm ci` / `npm test`).
 

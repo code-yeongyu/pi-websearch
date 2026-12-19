@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { createSearchRoutingState, formatSearchText, performSearch } from "../src/websearch/search.js";
 import type { SearchDetails, WebsearchConfig } from "../src/websearch/types.js";
+import { requestUrl } from "./request-url.js";
 
 function jsonResponse(payload: object, status = 200): Response {
 	return new Response(JSON.stringify(payload), { status, headers: { "Content-Type": "application/json" } });
@@ -16,7 +17,7 @@ describe("performSearch", () => {
 		// given
 		const requestedUrls: string[] = [];
 		vi.stubGlobal("fetch", async (input: string | URL | Request): Promise<Response> => {
-			const url = String(input);
+			const url = requestUrl(input);
 			requestedUrls.push(url);
 			if (url.includes("primary")) return jsonResponse({ error: "down" }, 503);
 			return jsonResponse({
@@ -63,7 +64,7 @@ describe("performSearch", () => {
 		// given
 		const requestedUrls: string[] = [];
 		vi.stubGlobal("fetch", async (input: string | URL | Request): Promise<Response> => {
-			const url = String(input);
+			const url = requestUrl(input);
 			requestedUrls.push(url);
 			const title = url.includes("one") ? "One" : "Two";
 			return jsonResponse({ results: [{ title, url: `https://${title.toLowerCase()}.example.com`, text: title }] });
@@ -92,7 +93,7 @@ describe("performSearch", () => {
 	it("#given fill first providers #when first provider has insufficient unique results #then aggregates fallback results", async () => {
 		// given
 		vi.stubGlobal("fetch", async (input: string | URL | Request): Promise<Response> => {
-			const url = String(input);
+			const url = requestUrl(input);
 			if (url.includes("one")) {
 				return jsonResponse({ results: [{ title: "Shared", url: "https://shared.example.com", text: "first" }] });
 			}
@@ -129,7 +130,7 @@ describe("performSearch", () => {
 		// given
 		const requestedUrls: string[] = [];
 		vi.stubGlobal("fetch", async (input: string | URL | Request): Promise<Response> => {
-			const url = String(input);
+			const url = requestUrl(input);
 			requestedUrls.push(url);
 			if (url.includes("primary")) return jsonResponse({ results: [] });
 			return jsonResponse({
@@ -202,7 +203,7 @@ describe("performSearch", () => {
 		// given
 		const requestedUrls: string[] = [];
 		vi.stubGlobal("fetch", (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
-			const url = String(input);
+			const url = requestUrl(input);
 			requestedUrls.push(url);
 			if (url.includes("hang")) {
 				return new Promise<Response>((_resolve, reject) => {
@@ -378,7 +379,7 @@ describe("performSearch", () => {
 	it("#given fallback chain all fail with bodies #when aggregating #then per-attempt details surface", async () => {
 		// given
 		vi.stubGlobal("fetch", async (input: string | URL | Request): Promise<Response> => {
-			const url = String(input);
+			const url = requestUrl(input);
 			if (url.includes("messages")) {
 				return jsonResponse({ error: { message: "model not supported" } }, 400);
 			}
@@ -421,7 +422,7 @@ describe("performSearch", () => {
 		// given
 		const listenerCalls: Array<{ label: string; attempts: number; routeLabels: string[] }> = [];
 		vi.stubGlobal("fetch", async (input: string | URL | Request): Promise<Response> => {
-			const url = String(input);
+			const url = requestUrl(input);
 			if (url.includes("high")) return jsonResponse({ error: "down" }, 503);
 			return jsonResponse({
 				results: [{ title: "Fallback", url: "https://fallback.example.com", text: "fallback result" }],

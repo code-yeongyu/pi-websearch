@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { buildNativeEntries, type NativeModelInfo, type NativeModelRegistry } from "../src/websearch/native.js";
 import { createWebSearchTool } from "../src/websearch/tool.js";
 import type { SearchDetails, WebsearchConfig } from "../src/websearch/types.js";
+import { requestUrl } from "./request-url.js";
 
 type DiscoveryRegistry = NativeModelRegistry & {
 	getAvailable(): NativeModelInfo[];
@@ -92,7 +93,7 @@ describe("native discovery routing", () => {
 		// given
 		const requestedUrls: string[] = [];
 		vi.stubGlobal("fetch", async (input: string | URL | Request): Promise<Response> => {
-			const url = String(input);
+			const url = requestUrl(input);
 			requestedUrls.push(url);
 			if (url.endsWith("/messages") || url.endsWith("/chat/completions")) {
 				return new Response(JSON.stringify({ error: "native failed" }), {
@@ -137,7 +138,7 @@ describe("native discovery routing", () => {
 		// given
 		const requestedUrls: string[] = [];
 		vi.stubGlobal("fetch", async (input: string | URL | Request): Promise<Response> => {
-			const url = String(input);
+			const url = requestUrl(input);
 			requestedUrls.push(url);
 			if (url.endsWith("/responses") || url.endsWith("/messages")) {
 				return new Response(JSON.stringify({ error: "native failed" }), {
