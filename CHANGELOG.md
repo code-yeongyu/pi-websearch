@@ -4,7 +4,9 @@
 
 ### Changed
 
-- CI uses Bun 1.4.4 (was 1.4.2).
+- Use Bun 1.5.0's built-in lint and format commands and TypeScript 7.1.2 `tsc` in place of Biome and the native preview compiler.
+- Test against pi 1.10.0, TypeBox 1.4.10 and Vitest 5.1.2. Keep the Node 22.19.0 minimum and wildcard peers.
+- Limit the npm tarball to the extension sources, package metadata, documentation and license notices.
 
 ## 0.4.0 - 2026-09-24
 

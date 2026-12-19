@@ -1,0 +1,146 @@
+{
+	"plugins": ["typescript", "unicorn", "oxc", "import"],
+	"categories": { "correctness": "error" },
+	"rules": {
+		"array-callback-return": ["error", { "checkForEach": true }],
+		"default-case-last": "error",
+		"dot-notation": "off",
+		"eqeqeq": ["error", "always", { "null": "ignore" }],
+		"import/enforce-node-protocol-usage": "off",
+		"import/namespace": "error",
+		"no-array-constructor": "error",
+		"no-case-declarations": "error",
+		"no-cond-assign": ["error", "always"],
+		"no-constructor-return": "error",
+		"no-control-regex": "off",
+		"no-dupe-args": "error",
+		"no-duplicate-imports": ["error", { "allowSeparateTypeImports": true }],
+		"no-extra-label": "error",
+		"no-fallthrough": "error",
+		"no-implied-eval": "error",
+		"no-inner-declarations": ["error", "both"],
+		"no-label-var": "error",
+		"no-labels": ["error", { "allowLoop": true }],
+		"no-lone-blocks": "error",
+		"no-octal-escape": "error",
+		"no-proto": "error",
+		"no-prototype-builtins": "error",
+		"no-regex-spaces": "error",
+		"no-restricted-globals": ["error", "isFinite", "isNaN"],
+		"no-restricted-syntax": [
+			"error",
+			{
+				"selector": "VariableDeclarator[init=null][id.type=Identifier]:not(:has(TSTypeAnnotation)):not(:matches(ForOfStatement,ForInStatement) > VariableDeclaration > *)",
+				"message": "Declare a type or initialize the variable."
+			},
+			{
+				"selector": "AssignmentExpression:not(ExpressionStatement > *):not(ForStatement > *):not(ArrowFunctionExpression > *)",
+				"message": "Do not assign in an expression."
+			},
+			{ "selector": "TSEnumDeclaration", "message": "Use a literal union instead of an enum." },
+			{
+				"selector": "[returnType.typeAnnotation.type=TSVoidKeyword] ReturnStatement[argument!=null]:not([returnType.typeAnnotation.type=TSVoidKeyword] :function ReturnStatement)",
+				"message": "Do not return a value from a void function."
+			},
+			{
+				"selector": "BinaryExpression[operator=/^[!=]=/]:matches([left.callee.property.name=toLowerCase][right.value=/[A-Z]/],[right.callee.property.name=toLowerCase][left.value=/[A-Z]/])",
+				"message": "Expected a lowercase comparison."
+			},
+			{
+				"selector": "BinaryExpression[operator=/^[!=]=/]:matches([left.callee.property.name=toUpperCase][right.value=/[a-z]/],[right.callee.property.name=toUpperCase][left.value=/[a-z]/])",
+				"message": "Expected an uppercase comparison."
+			},
+			{
+				"selector": ":matches(MethodDefinition,PropertyDefinition)[static=true] :matches(ThisExpression,Super)",
+				"message": "Use the class name in static members."
+			},
+			{
+				"selector": ":matches(Property,MethodDefinition,PropertyDefinition)[key.raw=/^(0[xXoObB]|[0-9].*[_n])/]",
+				"message": "Use a simple decimal property key."
+			},
+			{
+				"selector": "ExportNamedDeclaration:has(ExportSpecifier[exportKind=type]):not(:has(ExportSpecifier[exportKind=value]))",
+				"message": "Group type-only exports with export type."
+			},
+			{
+				"selector": "MethodDefinition[key.name=new][static=false]",
+				"message": "Use a constructor, not a method named new."
+			},
+			{
+				"selector": ":matches(ForStatement,ForOfStatement,ForInStatement,WhileStatement,DoWhileStatement) > BlockStatement > ContinueStatement[label=null]:last-child",
+				"message": "Remove the redundant continue."
+			},
+			{
+				"selector": "TaggedTemplateExpression[tag.object.name=String][tag.property.name=raw]:not(:has(TemplateElement[value.raw=/\\\\/]))",
+				"message": "String.raw is redundant without escape sequences."
+			},
+			{
+				"selector": "Program:has(ImportDeclaration[source.value=vitest]) > :matches(ExportNamedDeclaration,ExportDefaultDeclaration,ExportAllDeclaration)",
+				"message": "Move exports out of Vitest modules."
+			}
+		],
+		"no-script-url": "error",
+		"no-self-compare": "error",
+		"no-sequences": ["error", { "allowInParentheses": false }],
+		"no-template-curly-in-string": "error",
+		"no-undef-init": "error",
+		"no-unneeded-ternary": "error",
+		"no-unused-vars": ["error", { "args": "all", "argsIgnorePattern": "^_" }],
+		"no-useless-constructor": "error",
+		"no-var": "error",
+		"oxc/approx-constant": "error",
+		"oxc/misrefactored-assign-op": "error",
+		"oxc/no-accumulating-spread": "error",
+		"oxc/no-const-enum": "error",
+		"prefer-arrow-callback": "error",
+		"prefer-const": "error",
+		"prefer-exponentiation-operator": "error",
+		"prefer-numeric-literals": "error",
+		"prefer-regex-literals": "error",
+		"prefer-rest-params": "error",
+		"prefer-template": "error",
+		"radix": "error",
+		"strict": ["error", "never"],
+		"typescript/adjacent-overload-signatures": "error",
+		"typescript/ban-ts-comment": ["error", { "ts-expect-error": true }],
+		"typescript/consistent-type-exports": "error",
+		"typescript/consistent-type-imports": "error",
+		"typescript/no-empty-interface": "off",
+		"typescript/no-empty-object-type": ["error", { "allowInterfaces": "always" }],
+		"typescript/no-explicit-any": "error",
+		"typescript/no-import-type-side-effects": "error",
+		"typescript/no-invalid-void-type": "error",
+		"typescript/no-non-null-assertion": "error",
+		"typescript/no-redeclare": "error",
+		"typescript/no-unnecessary-type-constraint": "error",
+		"typescript/no-unsafe-function-type": "error",
+		"typescript/no-use-before-define": ["error", { "functions": false, "typedefs": false }],
+		"typescript/prefer-function-type": "error",
+		"typescript/prefer-literal-enum-member": "error",
+		"typescript/prefer-optional-chain": "error",
+		"unicorn/new-for-builtins": "error",
+		"unicorn/no-document-cookie": "error",
+		"unicorn/no-instanceof-array": "error",
+		"unicorn/no-static-only-class": "error",
+		"unicorn/no-useless-switch-case": "error",
+		"unicorn/prefer-array-flat": "error",
+		"unicorn/prefer-array-flat-map": "error",
+		"unicorn/prefer-array-index-of": "error",
+		"unicorn/prefer-date-now": "error",
+		"unicorn/prefer-node-protocol": "off"
+	},
+	"overrides": [
+		{
+			"files": ["**/*.test.ts"],
+			"rules": {
+				"vitest/no-focused-tests": "error",
+				"vitest/no-duplicate-hooks": "error",
+				"vitest/no-identical-title": "error",
+				"vitest/no-disabled-tests": "error",
+				"vitest/no-conditional-expect": "off",
+				"vitest/require-mock-type-parameters": "off"
+			},
+			"plugins": ["typescript", "unicorn", "oxc", "import", "vitest"]
+		}
+	]
+}

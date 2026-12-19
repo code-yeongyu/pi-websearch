@@ -16,7 +16,7 @@ Conventions for human contributors and AI agents working on this repository.
 - `npm install` / `npm ci` — supported consumer install paths.
 - `bun run test` / `npm test` — run vitest test suite once.
 - `bun run typecheck` — strict TypeScript check.
-- `bun run check` — type check + biome.
+- `bun run check` — type check + Bun lint/fmt.
 - `pi -e ./src/index.ts` — load the extension into a local pi session for manual smoke testing.
 
 ## Constraints

@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+
 import websearchExtension from "../src/index.js";
 import type { ConfigLoadResult } from "../src/websearch/types.js";
 

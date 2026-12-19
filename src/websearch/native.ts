@@ -28,19 +28,19 @@ function nativeMapping(model: NativeModelInfo): NativeProviderMapping | null {
 		return { provider: "openai", resource: "responses" };
 	}
 
-	if (model.provider === "anthropic" && /^claude-/.test(model.id)) {
+	if (model.provider === "anthropic" && model.id.startsWith("claude-")) {
 		return { provider: "anthropic", resource: "messages" };
 	}
 
-	if (model.provider === "xai" && /^grok-/.test(model.id)) {
+	if (model.provider === "xai" && model.id.startsWith("grok-")) {
 		return { provider: "xai", resource: "responses" };
 	}
 
-	if (model.provider === "perplexity" && /^sonar/.test(model.id)) {
+	if (model.provider === "perplexity" && model.id.startsWith("sonar")) {
 		return { provider: "perplexity", resource: "chat/completions" };
 	}
 
-	if ((model.provider === "z-ai" || model.provider === "zai") && /^glm-/.test(model.id)) {
+	if ((model.provider === "z-ai" || model.provider === "zai") && model.id.startsWith("glm-")) {
 		return { provider: "z-ai", resource: "chat/completions" };
 	}
 

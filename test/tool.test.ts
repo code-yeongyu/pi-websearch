@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+
 import type { NativeModelInfo, NativeModelRegistry } from "../src/websearch/native.js";
 import { createWebSearchTool, web_search } from "../src/websearch/tool.js";
 import type {
@@ -8,6 +9,7 @@ import type {
 	SearchProviderEntry,
 	WebsearchConfig,
 } from "../src/websearch/types.js";
+import { requestUrl } from "./request-url.js";
 
 function jsonResponse(payload: object, status = 200): Response {
 	return new Response(JSON.stringify(payload), { status, headers: { "Content-Type": "application/json" } });
@@ -88,7 +90,7 @@ describe("web_search tool definition", () => {
 		// given
 		const requestedUrls: string[] = [];
 		vi.stubGlobal("fetch", async (input: string | URL | Request): Promise<Response> => {
-			const url = String(input);
+			const url = requestUrl(input);
 			requestedUrls.push(url);
 			return jsonResponse({
 				output: [
@@ -161,7 +163,7 @@ describe("web_search tool definition", () => {
 		// given
 		const requestedUrls: string[] = [];
 		vi.stubGlobal("fetch", async (input: string | URL | Request): Promise<Response> => {
-			const url = String(input);
+			const url = requestUrl(input);
 			requestedUrls.push(url);
 			return jsonResponse({ results: [{ title: "Manual", url: "https://manual.example.com", text: "manual" }] });
 		});
@@ -330,7 +332,7 @@ describe("web_search tool definition", () => {
 		// given
 		const requestedUrls: string[] = [];
 		vi.stubGlobal("fetch", async (input: string | URL | Request): Promise<Response> => {
-			const url = String(input);
+			const url = requestUrl(input);
 			requestedUrls.push(url);
 			if (url.includes("messages")) {
 				return jsonResponse({
@@ -373,7 +375,7 @@ describe("web_search tool definition", () => {
 		// given
 		const requestedUrls: string[] = [];
 		vi.stubGlobal("fetch", async (input: string | URL | Request): Promise<Response> => {
-			requestedUrls.push(String(input));
+			requestedUrls.push(requestUrl(input));
 			return jsonResponse({ results: [] });
 		});
 		const tool = withNativeExecutionContext(
@@ -411,7 +413,7 @@ describe("web_search tool definition", () => {
 		// given
 		const requestedUrls: string[] = [];
 		vi.stubGlobal("fetch", async (input: string | URL | Request): Promise<Response> => {
-			const url = String(input);
+			const url = requestUrl(input);
 			requestedUrls.push(url);
 			return jsonResponse({ results: [{ title: "Manual", url: "https://manual.example.com", text: "manual" }] });
 		});
