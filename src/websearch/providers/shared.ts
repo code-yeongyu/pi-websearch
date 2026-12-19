@@ -23,7 +23,7 @@ export interface ProviderModule {
 }
 
 export function contentHeaders(extra?: Record<string, string>): Record<string, string> {
-	return { Accept: "application/json", "Content-Type": "application/json", ...(extra ?? {}) };
+	return { Accept: "application/json", "Content-Type": "application/json", ...extra };
 }
 
 export function clamp(value: number, min: number, max: number): number {
